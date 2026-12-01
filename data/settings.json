@@ -3,11 +3,11 @@
   "hijriAdjustment": 0,
   "hijriDayChangesAtMaghrib": true,
   "hour12": false,
-  "iqamahGapMinutes": { "fajr": 30, "dhuhr": 10, "asr": 10, "maghrib": 10, "isha": 10 },
-  "jumuahIqamahGapMinutes": 30,
+  "iqamahGapMinutes": { "fajr": 25, "dhuhr": 10, "asr": 10, "maghrib": 10, "isha": 10 },
+  "jumuahIqamahGapMinutes": 40,
 
   "ramadan": {
-    "mode": "off",
+    "mode": "auto",
     // can be set auto, on, off
     "iqamahGapMinutes": { "fajr": 15, "maghrib": 20 },
     "ishaIqamahTime": "8:00 PM",
@@ -16,7 +16,7 @@
   },
 
   "eid": {
-    "mode": "off",    
+    "mode": "auto",    
     "name": "Eid Prayer",
     "times": [
       { "label": "Ladies", "time": "6:30 AM" },
