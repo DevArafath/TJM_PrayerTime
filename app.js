@@ -1,7 +1,7 @@
 (() => {
   const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const DEF = {
-    mosqueName: 'Thaqwa Jummah Masjid', hijriAdjustment: 0, hijriDayChangesAtMaghrib: true, hour12: true,
+    mosqueName: 'Prayer Times', hijriAdjustment: 0, hijriDayChangesAtMaghrib: true, hour12: true,
     names: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Luhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', jumuah: "Jumu'ah", tarawih: 'Tarawih Prayer' },
     iqamahGapMinutes: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 5, isha: 15 }, jumuahIqamahGapMinutes: 30,
     // mode: "auto" (Islamic month 9), "on" (always Ramadan) or "off"
@@ -126,21 +126,28 @@
       $('sub').textContent = st.mode === 'iqamah' ? `Adhan was at ${fmt(st.e.adhan)}` : `Adhan ${fmt(st.e.adhan)} · Iqamah ${fmt(st.e.iqamah)}`;
     }
 
-    const t = dayTimes(today);
-    const rows = [{ key: 'fajr' }, { key: 'sunrise' }, ...ev.slice(1)].map(r => {
+    // Once the evening is over (Tarawih in Ramadan, otherwise Isha iqamah) the cards switch to tomorrow's times
+    const isha = ev[ev.length - 1];
+    const switchAt = new Date(Math.max(isha.iqamah, isha.tarawih || 0));
+    let day = today, dev = ev;
+    if (now >= switchAt) { const tev = events(tom); if (tev.length) { day = tom; dev = tev; } }
+    const title = document.querySelector('.sched-title span');
+    if (title) title.textContent = day === today ? 'Daily Prayer Schedule' : "Tomorrow's Prayer Schedule";
+    const t = dayTimes(day);
+    const rows = [{ key: 'fajr' }, { key: 'sunrise' }, ...dev.slice(1)].map(r => {
       if (r.key === 'sunrise') {
-        const eid = eidTimes(today);
+        const eid = eidTimes(day);
         const last = eid ? new Date(Math.max(...eid.map(x => x.at))) : t.sunrise;   // stays un-ticked until the last Eid prayer
         return { key: 'sunrise', sub: 'sunrise', name: S.names.sunrise, adhan: t.sunrise, eid, done: now >= last };
       }
-      const e = ev.find(x => x.key === r.key); return { ...e, done: now >= e.iqamah };
+      const e = dev.find(x => x.key === r.key); return { ...e, done: now >= e.iqamah };
     });
     $('list').innerHTML = rows.map(r => {
-      const cur = st && st.e.key === r.key && st.e.adhan.getDate() === today.getDate();
+      const cur = st && st.e.key === r.key && st.e.adhan.toDateString() === day.toDateString();
       const cls = ['card', r.key === 'sunrise' ? 'sun' : '', r.done ? 'done' : '', cur ? 'now' : '', cur && st.mode === 'iqamah' ? 'iq' : ''].join(' ');
       const words = (S.sub[r.sub] || []).map((w, i) => `<span lang="${['ar', 'si', 'ta'][i]}">${w}</span>`).join('<i>|</i>');
       return `<div class="${cls}"><b>${r.name}</b>` +
-        `<div class="t t1"><small>${r.key === 'sunrise' ? 'Time' : 'Adhan'}</small><strong>${fmtHTML(r.adhan)}</strong></div>` +
+        `<div class="t t1"><small>${r.key === 'sunrise' ? 'Time' : 'Adhan / Athan'}</small><strong>${fmtHTML(r.adhan)}</strong></div>` +
         (r.iqamah ? `<div class="t tq"><small>Iqamah</small><strong>${fmtHTML(r.iqamah)}</strong></div>` : '') +
         `<div class="sub">${words}</div>` +
         (r.tarawih ? `<div class="tar">${S.names.tarawih} · ${fmt(r.tarawih)}</div>` : '') +
