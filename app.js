@@ -3,7 +3,7 @@
   const DEF = {
     mosqueName: 'Thaqwa Jummah Masjid', hijriAdjustment: 0, hijriDayChangesAtMaghrib: true, hour12: true,
     names: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Luhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', jumuah: "Jumu'ah", tarawih: 'Tarawih Prayer' },
-    iqamahGapMinutes: { fajr: 20, dhuhr: 15, asr: 15, maghrib: 5, isha: 15 }, jumuahIqamahGapMinutes: 30,
+    iqamahGapMinutes: { fajr: 25, dhuhr: 10, asr: 10, maghrib: 10, isha: 10 }, jumuahIqamahGapMinutes: 40,
     // mode: "auto" (Islamic month 9), "on" (always Ramadan) or "off"
     install: { enabled: true, hideDaysAfterDismiss: 7 },   // "Install app" banner
     ramadan: { mode: 'auto', iqamahGapMinutes: {}, ishaIqamahTime: '8:00 PM', tarawihEnabled: true, tarawihTime: '8:15 PM' },
