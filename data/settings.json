@@ -8,7 +8,6 @@
 
   "ramadan": {
     "mode": "auto",
-    // can be set auto, on, off
     "iqamahGapMinutes": { "fajr": 15, "maghrib": 20 },
     "ishaIqamahTime": "8:00 PM",
     "tarawihEnabled": true,
