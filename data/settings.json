@@ -2,7 +2,7 @@
   "mosqueName": "Thaqwa Jummah Masjid",
   "hijriAdjustment": 0,
   "hijriDayChangesAtMaghrib": true,
-  "hour12": false,
+  "hour12": true,
   "iqamahGapMinutes": { "fajr": 25, "dhuhr": 10, "asr": 10, "maghrib": 10, "isha": 10 },
   "jumuahIqamahGapMinutes": 40,
 
